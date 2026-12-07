@@ -1,0 +1,8 @@
+IDLE -- START=1 / keresett ertek es cim=0 tarolasa --> READ
+READ -- minden esetben --> CHECK
+CHECK -- ROM adat = keresett ertek --> DONE, talalat jelzese
+CHECK -- ROM adat != keresett ertek es cim < 15 --> READ, cim novelese
+CHECK -- ROM adat != keresett ertek es cim = 15 --> DONE, sikertelen jelzes
+DONE -- START=1 --> READ, uj keresesi ertek es cim=0 tarolasa
+DONE -- START=0 --> DONE
+Barmely allapot -- RESET=1 --> IDLE
